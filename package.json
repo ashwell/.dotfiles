@@ -9,7 +9,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "update:deps": "ncu --packageManager pnpm --cooldown 7d --upgrade --format group,dep,installedVersion,time,cooldown,diff"
+    "updep:ncu": "ncu --packageManager pnpm --cooldown 7d --upgrade --format group,dep,installedVersion,time,cooldown,diff",
+    "updep": "node --run updep:ncu -- --interactive"
   },
   "dependencies": {
     "@dotenvx/dotenvx": "2.38.2",
