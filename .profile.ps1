@@ -76,7 +76,10 @@ Set-Alias c clear
 
 #! Prompt
 # Oh My Posh setup
+# Note, to easily test other configs comment this out
 oh-my-posh init pwsh --config "$HOME\.dotfiles\apps\oh-my-posh\ashprompt.omp.json" --eval | Invoke-Expression
+# oh-my-posh init pwsh --config "darkblood" --eval | Invoke-Expression
+# oh-my-posh init pwsh --config "star" --eval | Invoke-Expression
 
 #! Completions and Hooks
 # git-completion module's required registrations
