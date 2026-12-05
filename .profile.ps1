@@ -76,7 +76,7 @@ Set-Alias c clear
 
 #! Prompt
 # Oh My Posh setup
-# oh-my-posh init pwsh --config jandedobbeleer --eval | Invoke-Expression
+oh-my-posh init pwsh --config "$HOME\.dotfiles\apps\oh-my-posh\ashprompt.omp.json" --eval | Invoke-Expression
 
 #! Completions and Hooks
 # git-completion module's required registrations
