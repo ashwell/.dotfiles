@@ -25,12 +25,12 @@
   "engines": {
     "node": "^26.14.0",
     "npm": "^12.2.1",
-    "pnpm": "^12.25.1"
+    "pnpm": "^12.26.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.25.1",
+      "version": "12.26.0",
       "onFail": "error"
     },
     "runtime": [
@@ -41,5 +41,5 @@
       }
     ]
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }
