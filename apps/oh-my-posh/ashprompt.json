@@ -22,6 +22,7 @@
     {
       "type": "prompt",
       "alignment": "left",
+      "newline": true,
       "segments": [
         {
           "leading_diamond": "\ue0b6",
@@ -77,6 +78,7 @@
     },
     {
       "type": "rprompt",
+      "alignment": "right",
       "segments": [
         {
           "options": {
@@ -84,14 +86,14 @@
             "fetch_package_manager": false,
             "home_enabled": false
           },
-          "template": "\ue718 ",
+          "template": "\ue718",
           "foreground": "p:green",
           "background": "transparent",
           "type": "node",
           "style": "plain"
         },
         {
-          "template": "\ue626 ",
+          "template": "\ue626",
           "foreground": "p:blue",
           "background": "transparent",
           "type": "go",
@@ -102,25 +104,38 @@
             "display_mode": "files",
             "fetch_virtual_env": false
           },
-          "template": "\ue235 ",
+          "template": "\ue235",
           "foreground": "p:yellow",
           "background": "transparent",
           "type": "python",
           "style": "plain"
         },
         {
-          "template": "in <p:blue><b>{{ .Name }}</b></> ",
+          "template": "{{ if gt .Segment.Index 0 }} in {{ end }}",
           "foreground": "p:white",
           "background": "transparent",
-          "type": "shell",
-          "style": "plain"
+          "type": "text",
+          "style":"plain"
         },
         {
-          "template": "at <p:blue><b>{{ .CurrentDate | date \"15:04:05\" }}</b></>",
+          "template": "<b>{{ .Name }}</b>",
+          "foreground": "p:blue",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
+        },
+        {
+          "template": " at <p:blue><b>{{ .CurrentDate | date \"15:04:05\" }}</b></p>",
           "foreground": "p:white",
           "background": "transparent",
           "type": "time",
-          "style": "plain"
+          "style": "plain",
+          "cache": {
+            "strategy": "device"
+          }
         }
       ]
     },
