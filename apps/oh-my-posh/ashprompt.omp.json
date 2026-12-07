@@ -8,13 +8,47 @@
     "notice": false
   },
   "palette": {
-    "black": "#262B44",
-    "blue": "#4B95E9",
-    "green": "#59C9A5",
-    "orange": "#F07623",
-    "red": "#D81E5B",
-    "white": "#E0DEF4",
-    "yellow": "#F3AE35"
+    "nodejs": "#339933",
+    "gopher-blue":"#00ADD8",
+    "python-yellow":"#FFD43B",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "base06": "#001e26",
+    "base05": "#002731",
+    "base04": "#00212B",
+    "base03": "#002B36",
+    "base02": "#073642",
+    "base01": "#586E75",
+    "base00": "#657B83",
+    "base0": "#839496",
+    "base1": "#93A1A1",
+    "base2": "#EEE8D5",
+    "base3": "#FDF6E3",
+    "yellow": "#B58900",
+    "orange": "#CB4B16",
+    "red0": "#DC322F",
+    "red1": "#D30102",
+    "red2": "#CF4B56",
+    "magenta0": "#D33682",
+    "magenta1": "#AB395B",
+    "violet": "#6C71C4",
+    "indigo": "#644EA0",
+    "blue": "#268BD2",
+    "cyan": "#2AA198",
+    "green": "#859900",
+    "teal0": "#005A6F",
+    "teal1": "#004454",
+    "teal2": "#003847",
+    "cream": "#DDD6C1",
+    "gold0": "#DFCA88",
+    "gold1": "#AC9D57",
+    "gold2": "#D3AF86",
+    "solarized-bg": "p:base03",
+    "solarized-fg": "p:base0",
+    "solarized-gutter": "p:base02",
+    "solarized-selectionBorder": "p:white",
+    "foreground": "p:base0",
+    "background": "transparent"
   },
   "console_title_template": "{{if .Root}}(Admin) {{end}}{{ .Shell }} in {{ .Folder }}",
   "final_space": true,
@@ -38,8 +72,8 @@
             "style": "folder"
           },
           "template": " \uea83 {{ path .Path .Location }} ",
-          "foreground": "p:white",
           "powerline_symbol": "\ue0b0",
+          "foreground": "p:white",
           "background": "p:orange",
           "type": "path",
           "style": "powerline"
@@ -49,8 +83,8 @@
             "branch_template": "{{ trunc 25 .Branch }}"
           },
           "template": " {{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
-          "foreground": "p:black",
           "powerline_symbol": "\ue0b0",
+          "foreground": "p:black",
           "background": "p:green",
           "type": "git",
           "style": "powerline",
@@ -68,8 +102,8 @@
         },
         {
           "template": " \uf0e7 ",
-          "foreground": "p:white",
           "powerline_symbol": "\ue0b0",
+          "foreground": "p:white",
           "background": "p:yellow",
           "type": "root",
           "style": "powerline"
@@ -87,14 +121,14 @@
             "home_enabled": false
           },
           "template": "\ue718",
-          "foreground": "p:green",
+          "foreground": "p:nodejs",
           "background": "transparent",
           "type": "node",
           "style": "plain"
         },
         {
           "template": "\ue626",
-          "foreground": "p:blue",
+          "foreground": "p:gopher-blue",
           "background": "transparent",
           "type": "go",
           "style": "plain"
@@ -105,21 +139,21 @@
             "fetch_virtual_env": false
           },
           "template": "\ue235",
-          "foreground": "p:yellow",
+          "foreground": "p:python-yellow",
           "background": "transparent",
           "type": "python",
           "style": "plain"
         },
         {
           "template": "{{ if gt .Segment.Index 0 }} in {{ end }}",
-          "foreground": "p:white",
+          "foreground": "p:solarized-fg",
           "background": "transparent",
           "type": "text",
           "style":"plain"
         },
         {
           "template": "<b>{{ .Name }}</b>",
-          "foreground": "p:blue",
+          "foreground": "p:cyan",
           "background": "transparent",
           "type": "shell",
           "style": "plain",
@@ -128,8 +162,8 @@
           }
         },
         {
-          "template": " at <p:blue><b>{{ .CurrentDate | date \"15:04:05\" }}</b></p>",
-          "foreground": "p:white",
+          "template": " at <p:cyan><b>{{ .CurrentDate | date \"15:04:05\" }}</b></>",
+          "foreground": "p:solarized-fg",
           "background": "transparent",
           "type": "time",
           "style": "plain",
@@ -145,10 +179,37 @@
       "newline": true,
       "segments": [
         {
-          "template": "[{{ .Code }}]{{ if matchP \"^(powershell|pwsh)$\" .Name }}>{{ else }}${{ end }}",
-          "foreground": "#f1184c",
+          "alias":"LastExitCode",
+          "template": "[{{ .Code }}]",
+          "foreground": "p:solarized-fg",
+          "background": "transparent",
+          "foreground_templates": [
+            "{{if gt .Code 0}}p:red0{{else}}{{end}}"
+          ],
           "type": "shell",
           "style": "plain"
+        },
+        {
+          "alias": "PSPromptSymbol",
+          "template": "{{ if matchP \"^(pwsh|powershell)$\" .Name }}>{{ else }}{{ end }}",
+          "foreground": "p:base2",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
+        },
+        {
+          "alias": "UnixPromptSymbol",
+          "template": "{{ if matchP \"^(bash|zsh)$\" .Name }}${{ else }}{{ end }}",
+          "foreground": "p:base2",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
         }
       ]
     }
