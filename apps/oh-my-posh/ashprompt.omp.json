@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-  "version":4,
+  "version": 4,
   "upgrade": {
     "source": "cdn",
     "interval": "168h",
@@ -9,8 +9,8 @@
   },
   "palette": {
     "nodejs": "#339933",
-    "gopher-blue":"#00ADD8",
-    "python-yellow":"#FFD43B",
+    "gopher-blue": "#00ADD8",
+    "python-yellow": "#FFD43B",
     "black": "#000000",
     "white": "#FFFFFF",
     "base06": "#001e26",
@@ -149,7 +149,7 @@
           "foreground": "p:solarized-fg",
           "background": "transparent",
           "type": "text",
-          "style":"plain"
+          "style": "plain"
         },
         {
           "template": "<b>{{ .Name }}</b>",
@@ -179,19 +179,75 @@
       "newline": true,
       "segments": [
         {
-          "alias":"LastExitCode",
-          "template": "[{{ .Code }}]",
-          "foreground": "p:solarized-fg",
-          "background": "transparent",
-          "foreground_templates": [
-            "{{if gt .Code 0}}p:red0{{else}}{{end}}"
-          ],
-          "type": "shell",
+          "template": "\u250f",
+          "foreground": "p:cyan",
+          "type": "text",
           "style": "plain"
         },
         {
+          "template": "[",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "{{ .CurrentDate | date \"Monday January 2 at 15:04:05 MST\" }}",
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:solarized-fg",
+          "cache": {
+            "strategy": "device"
+          }
+        },
+        {
+          "template": " - ",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "{{ if .SSHSession }}\ueba9 {{ end }}<p:yellow>{{ .UserName }}</>@<p:blue>{{.HostName}}</>",
+          "foreground": "p:solarized-fg",
+          "type": "session",
+          "style": "plain"
+        },
+        {
+          "template": "]",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "options": {
+            "style": "full"
+          },
+          "template": "\u2516",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "alias": "LastExitCode",
+          "template": "<p:cyan>[</>{{ .Code }}<p:cyan>]</>",
+          "foreground": "p:solarized-fg",
+          "background": "transparent",
+          "foreground_templates": ["{{if gt .Code 0}}p:red0{{else}}{{end}}", "{{if lt .Code 0}}p:red0{{else}}{{end}}"],
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "duration": "0s"
+          }
+        },
+        {
           "alias": "PSPromptSymbol",
-          "template": "{{ if matchP \"^(pwsh|powershell)$\" .Name }}>{{ else }}{{ end }}",
+          "template": "{{if .Root}}#{{else}}{{end}}{{ if matchP \"^(pwsh|powershell)$\" .Name }}>{{ else }}{{ end }}",
           "foreground": "p:base2",
           "background": "transparent",
           "type": "shell",
@@ -202,7 +258,7 @@
         },
         {
           "alias": "UnixPromptSymbol",
-          "template": "{{ if matchP \"^(bash|zsh)$\" .Name }}${{ else }}{{ end }}",
+          "template": "{{if .Root}}#{{else}}{{end}}{{ if matchP \"^(bash|zsh)$\" .Name }}${{ else }}{{ end }}",
           "foreground": "p:base2",
           "background": "transparent",
           "type": "shell",
