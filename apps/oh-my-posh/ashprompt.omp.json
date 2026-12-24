@@ -1,0 +1,273 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "upgrade": {
+    "source": "cdn",
+    "interval": "168h",
+    "auto": false,
+    "notice": false
+  },
+  "palette": {
+    "nodejs": "#339933",
+    "gopher-blue": "#00ADD8",
+    "python-yellow": "#FFD43B",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "base06": "#001e26",
+    "base05": "#002731",
+    "base04": "#00212B",
+    "base03": "#002B36",
+    "base02": "#073642",
+    "base01": "#586E75",
+    "base00": "#657B83",
+    "base0": "#839496",
+    "base1": "#93A1A1",
+    "base2": "#EEE8D5",
+    "base3": "#FDF6E3",
+    "yellow": "#B58900",
+    "orange": "#CB4B16",
+    "red0": "#DC322F",
+    "red1": "#D30102",
+    "red2": "#CF4B56",
+    "magenta0": "#D33682",
+    "magenta1": "#AB395B",
+    "violet": "#6C71C4",
+    "indigo": "#644EA0",
+    "blue": "#268BD2",
+    "cyan": "#2AA198",
+    "green": "#859900",
+    "teal0": "#005A6F",
+    "teal1": "#004454",
+    "teal2": "#003847",
+    "cream": "#DDD6C1",
+    "gold0": "#DFCA88",
+    "gold1": "#AC9D57",
+    "gold2": "#D3AF86",
+    "solarized-bg": "p:base03",
+    "solarized-fg": "p:base0",
+    "solarized-gutter": "p:base02",
+    "solarized-selectionBorder": "p:white",
+    "foreground": "p:base0",
+    "background": "transparent"
+  },
+  "console_title_template": "{{if .Root}}(Admin) {{end}}{{ .Shell }} in {{ .Folder }}",
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b0",
+          "template": " {{ if .SSHSession }}\ueba9 {{ end }}{{ .UserName }}@{{.HostName}} ",
+          "foreground": "p:black",
+          "background": "p:yellow",
+          "type": "session",
+          "style": "diamond"
+        },
+        {
+          "options": {
+            "style": "folder"
+          },
+          "template": " \uea83 {{ path .Path .Location }} ",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:white",
+          "background": "p:orange",
+          "type": "path",
+          "style": "powerline"
+        },
+        {
+          "options": {
+            "branch_template": "{{ trunc 25 .Branch }}"
+          },
+          "template": " {{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:black",
+          "background": "p:green",
+          "type": "git",
+          "style": "powerline",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}",
+            "{{ if gt .Ahead 0 }}#49416D{{ end }}",
+            "{{ if gt .Behind 0 }}#7A306C{{ end }}"
+          ],
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:black{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:white{{ end }}",
+            "{{ if gt .Ahead 0 }}p:white{{ end }}"
+          ]
+        },
+        {
+          "template": " \uf0e7 ",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:white",
+          "background": "p:yellow",
+          "type": "root",
+          "style": "powerline"
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "options": {
+            "display_mode": "files",
+            "fetch_package_manager": false,
+            "home_enabled": false
+          },
+          "template": "\ue718",
+          "foreground": "p:nodejs",
+          "background": "transparent",
+          "type": "node",
+          "style": "plain"
+        },
+        {
+          "template": "\ue626",
+          "foreground": "p:gopher-blue",
+          "background": "transparent",
+          "type": "go",
+          "style": "plain"
+        },
+        {
+          "options": {
+            "display_mode": "files",
+            "fetch_virtual_env": false
+          },
+          "template": "\ue235",
+          "foreground": "p:python-yellow",
+          "background": "transparent",
+          "type": "python",
+          "style": "plain"
+        },
+        {
+          "template": "{{ if gt .Segment.Index 0 }} in {{ end }}",
+          "foreground": "p:solarized-fg",
+          "background": "transparent",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "<b>{{ .Name }}</b>",
+          "foreground": "p:cyan",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
+        },
+        {
+          "template": " at <p:cyan><b>{{ .CurrentDate | date \"15:04:05\" }}</b></>",
+          "foreground": "p:solarized-fg",
+          "background": "transparent",
+          "type": "time",
+          "style": "plain",
+          "cache": {
+            "strategy": "device"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "template": "\u250f",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "[",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "{{ .CurrentDate | date \"Monday January 2 at 15:04:05 MST\" }}",
+          "type": "time",
+          "style": "plain",
+          "foreground": "p:solarized-fg",
+          "cache": {
+            "strategy": "device"
+          }
+        },
+        {
+          "template": " - ",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "template": "{{ if .SSHSession }}\ueba9 {{ end }}<p:yellow>{{ .UserName }}</>@<p:blue>{{.HostName}}</>",
+          "foreground": "p:solarized-fg",
+          "type": "session",
+          "style": "plain"
+        },
+        {
+          "template": "]",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "options": {
+            "style": "full"
+          },
+          "template": "\u2516",
+          "foreground": "p:cyan",
+          "type": "text",
+          "style": "plain"
+        },
+        {
+          "alias": "LastExitCode",
+          "template": "<p:cyan>[</>{{ .Code }}<p:cyan>]</>",
+          "foreground": "p:solarized-fg",
+          "background": "transparent",
+          "foreground_templates": ["{{if gt .Code 0}}p:red0{{else}}{{end}}", "{{if lt .Code 0}}p:red0{{else}}{{end}}"],
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "duration": "0s"
+          }
+        },
+        {
+          "alias": "PSPromptSymbol",
+          "template": "{{if .Root}}#{{else}}{{end}}{{ if matchP \"^(pwsh|powershell)$\" .Name }}>{{ else }}{{ end }}",
+          "foreground": "p:base2",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
+        },
+        {
+          "alias": "UnixPromptSymbol",
+          "template": "{{if .Root}}#{{else}}{{end}}{{ if matchP \"^(bash|zsh)$\" .Name }}${{ else }}{{ end }}",
+          "foreground": "p:base2",
+          "background": "transparent",
+          "type": "shell",
+          "style": "plain",
+          "cache": {
+            "strategy": "session"
+          }
+        }
+      ]
+    }
+  ]
+}
