@@ -169,6 +169,7 @@
           "foreground_templates": [
             "{{ if or (.Working.Changed) (.Staging.Changed) }}p:orange{{ end }}",
             "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:solarized-fg{{ end }}",
+            "{{ if gt .Behind 0 }}p:red1{{ end }}",
             "{{ if gt .Ahead 0 }}p:green{{ end }}"
           ]
         },
