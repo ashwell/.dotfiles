@@ -150,19 +150,13 @@
       "newline": true,
       "segments": [
         {
-          "template": "[",
-          "foreground": "p:solarized-fg",
-          "type": "text",
-          "style": "plain"
-        },
-        {
-          "template": "{{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL}} {{ end }}",
+          "template": "[{{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL}} {{ end }}",
           "foreground": "p:solarized-fg",
           "type": "git",
           "style": "plain"
         },
         {
-          "template": "{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}",
+          "template": "{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}<p:solarized-fg>]➞ </>",
           "foreground": "p:cyan",
           "type": "git",
           "style": "plain",
@@ -174,16 +168,10 @@
           ]
         },
         {
-          "template": "]➞ ",
-          "foreground": "p:solarized-fg",
-          "type": "text",
-          "style": "plain"
-        },
-        {
           "options": {
             "style": "agnoster_full"
           },
-          "template": " \uea83 {{ path .Path .Location }} ",
+          "template": "{{ path .Path .Location }} ",
           "type": "path",
           "style": "plain",
           "foreground": "p:cyan"
