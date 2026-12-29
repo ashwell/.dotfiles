@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "upgrade": {
+    "source": "cdn",
+    "interval": "168h",
+    "auto": false,
+    "notice": false
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "template": "<#CB4B16>\u250f[</>{{ .UserName }}<#CB4B16>]</>",
+          "foreground": "#ffffff",
+          "type": "session",
+          "style": "plain"
+        },
+        {
+          "template": "<#CB4B16>[</>{{ .HEAD }}<#CB4B16>]</>",
+          "foreground": "#ffffff",
+          "type": "git",
+          "style": "plain"
+        },
+        {
+          "template": "<#CB4B16>[</>\uf0e7<#CB4B16>]</>",
+          "foreground": "#ffffff",
+          "type": "root",
+          "style": "plain"
+        },
+        {
+          "template": "<#CB4B16>[x</>{{ reason .Code }}<#CB4B16>]</>",
+          "foreground": "#ffffff",
+          "type": "status",
+          "style": "plain"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "options": {
+            "style": "full"
+          },
+          "template": "<#CB4B16>\u2516[</>{{ .Path }}<#CB4B16>]></>",
+          "foreground": "#ffffff",
+          "type": "path",
+          "style": "plain"
+        }
+      ],
+      "newline": true
+    }
+  ],
+  "version": 4,
+  "final_space": true
+}

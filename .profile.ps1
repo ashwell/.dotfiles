@@ -31,6 +31,9 @@ Import-Module -Name git-completion # see setup below
 $env:PAGER = "less"
 $env:EDITOR = "nvim"
 $env:VISUAL = "nvim"
+#! Path
+$env:Path += ";.\node_modules\.bin"
+
 #! Config Paths
 $env:BAT_CONFIG_PATH = "$env:USERPROFILE\.dotfiles\source\bat.config"
 
@@ -73,7 +76,10 @@ Set-Alias c clear
 
 #! Prompt
 # Oh My Posh setup
-# oh-my-posh init pwsh --config jandedobbeleer --eval | Invoke-Expression
+# Note, to easily test other configs comment this out
+oh-my-posh init pwsh --config "$HOME\.dotfiles\apps\oh-my-posh\ashprompt.omp.json" --eval | Invoke-Expression
+# oh-my-posh init pwsh --config "darkblood" --eval | Invoke-Expression
+# oh-my-posh init pwsh --config "star" --eval | Invoke-Expression
 
 #! Completions and Hooks
 # git-completion module's required registrations
@@ -87,12 +93,23 @@ Register-ArgumentCompleter -CommandName git -Native -ScriptBlock {
 }
 
 # Fast Node Manager Setup (fnm)
-fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
-fnm completions --shell powershell | Out-String | Invoke-Expression
-
-gh completion -s powershell | Out-String | Invoke-Expression
-bat --completion ps1 | Out-String | Invoke-Expression
-pnpm completion pwsh | Out-String | Invoke-Expression
+if (Get-Command "fnm" -ErrorAction SilentlyContinue) {
+    fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+    fnm completions --shell powershell | Out-String | Invoke-Expression
+}
+if (Get-Command "gh" -ErrorAction SilentlyContinue) {
+    gh completion -s powershell | Out-String | Invoke-Expression
+}
+if (Get-Command "bat" -ErrorAction SilentlyContinue) {
+    bat --completion ps1 | Out-String | Invoke-Expression
+}
+if (Get-Command "pnpm" -ErrorAction SilentlyContinue) {
+    pnpm completion pwsh | Out-String | Invoke-Expression
+}
+if(Get-Command "uv" -ErrorAction SilentlyContinue) {
+    uv generate-shell-completion powershell | Out-String | Invoke-Expression
+    uvx --generate-shell-completion powershell | Out-String | Invoke-Expression
+}
 
 # winget
 Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
